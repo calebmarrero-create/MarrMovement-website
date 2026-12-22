@@ -1,2 +1,4 @@
+{%- comment -%} Nothing loads from YouTube until someone presses play. Videos for kids are never embedded, they link out. {%- endcomment -%}
 {%- capture yt -%}{% include youtube-id.html url=include.url %}{%- endcapture -%}
-{%- if yt != "" -%}<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{{ yt }}" title="{{ include.title | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>{%- endif -%}
+{%- if yt != "" -%}{%- if include.kids -%}<p class="kids"><a class="btn" href="https://www.youtube.com/watch?v={{ yt }}">Watch on YouTube</a> <span>Kids, ask a grown-up to open it with you.</span></p>
+{%- else -%}<a class="player" href="https://www.youtube.com/watch?v={{ yt }}" data-yt="{{ yt }}" data-title="{{ include.title | escape }}"><span class="btn">Play video</span><small>Plays from YouTube, which may set its own cookies.</small></a>{%- endif -%}{%- endif -%}

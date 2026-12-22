@@ -8,7 +8,7 @@ description: Research on the brain, the body and recovery, checked against the e
 {% assign topics = site.posts | map: "topic" | compact | uniq | sort %}
 <section class="wrap sec first">
 {% if topics.size > 1 %}<div class="chips" role="group" aria-label="Filter posts by topic"><button type="button" aria-pressed="true" data-f="">All</button>{% for t in topics %}{% if t != "" %}<button type="button" aria-pressed="false" data-f="{{ t | escape }}">{{ t | escape }}</button>{% endif %}{% endfor %}</div>{% endif %}
-<div class="cards" data-filter>{% for x in site.posts %}{% include card.html item=x kind="post" n=forloop.index0 %}{% endfor %}</div>
+<h2 class="sr">All posts</h2><div class="cards" data-filter>{% for x in site.posts %}{% include card.html item=x kind="post" n=forloop.index0 %}{% endfor %}</div>
 {% include signup.html id="blog" %}
 {% if site.posts.size == 0 %}<p class="lead">The first post is on its way.</p>{% endif %}
 </section>

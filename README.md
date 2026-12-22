@@ -16,6 +16,7 @@ The MARR Movement website. GitHub Pages rebuilds it with Jekyll every time somet
 | Add a short study summary | Research briefs |
 | Change services, launch prices, client stories or books | Clients and products |
 | Put a message across the top of every page | Site settings, then Announcement bar |
+| Add a MARR Squad video | Videos, and turn on Made for kids |
 
 Turn **Show on the site** off to keep something as a draft. This repository is public, so drafts can still be seen on GitHub. Never put client details, health information or anything private in one.
 

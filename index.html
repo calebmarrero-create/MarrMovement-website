@@ -12,10 +12,10 @@ title: Move better. Perform better. Stay healthy longer.
 <section class="pale" id="start"><div class="wrap sec"><h2 class="sr">Start here</h2><div class="doors">{% for d in site.data.doors %}<article><span class="pic"><img src="{{ d.image }}" alt=""></span><h3>{{ d.title | escape }}</h3><p>{{ d.text | escape }}</p><a class="btn{% cycle '', ' green', ' green' %}" href="{% if d.link == 'email' %}{% include booking.html subject=d.title %}{% else %}{{ d.link | escape }}{% endif %}">{{ d.button | escape }}</a></article>{% endfor %}</div></div></section>
 
 {% assign services = site.services | sort: "order" %}{% if services.size > 0 %}
-<section id="services"><div class="wrap sec"><div class="top"><h2>Services</h2><p>Ask about any of these and Caleb will write back.</p></div>
+<section id="services"><div class="wrap sec"><div class="top"><h2>{% if services.size > 1 %}Services{% else %}For clinics{% endif %}</h2><p>Ask about {% if services.size > 1 %}any of these{% else %}it{% endif %} and Caleb will write back.</p></div>
 <div class="services">{% for x in services %}<article><h3>{{ x.title | escape }}</h3><p>{{ x.description | escape }}</p>
-{% if x.price and x.price != "" %}<p class="price">{% if x.sale_price and x.sale_price != "" %}<span class="sale"{% if x.sale_ends and x.sale_ends != "" %} data-ends="{{ x.sale_ends | date: '%Y-%m-%d' }}"{% endif %}><b>{{ x.sale_price | escape }}</b> <s>{{ x.price | escape }}</s>{% if x.sale_ends and x.sale_ends != "" %} <small>until {{ x.sale_ends | date: "%B %-d" }}</small>{% endif %}</span><span class="full"><b>{{ x.price | escape }}</b></span>{% else %}<b>{{ x.price | escape }}</b>{% endif %}</p>{% endif %}
-<a href="{% include booking.html subject=x.title %}">Ask about this<span class="sr">: {{ x.title | escape }}</span></a></article>{% endfor %}</div>
+{% include points.html list=x.details %}{% include price.html item=x %}
+{% if x.price and x.price != "" %}<p class="small"><a href="/terms.html#refunds">Refund policy</a></p>{% endif %}<a class="ask" href="{% include booking.html subject=x.title %}">Ask about this<span class="sr">: {{ x.title | escape }}</span></a></article>{% endfor %}</div>
 </div></section>{% endif %}
 
 {% if site.posts.size > 0 %}{% assign p = site.posts.first %}
@@ -26,7 +26,7 @@ title: Move better. Perform better. Stay healthy longer.
 
 {% assign vids = site.videos | sort: "date" | reverse %}{% if vids.size > 0 %}{% assign v = vids.first %}
 <section id="videos"><div class="wrap sec"><div class="top"><h2>Videos</h2><p>Follow-along sessions, plain-language science and a workout show for kids.</p></div>
-<div class="feature"><a class="pic{% if v.youtube and v.youtube != '' %} play{% endif %}" href="{{ v.url }}" aria-label="{{ v.title | escape }}">{% include picture.html item=v %}</a><div><h3>{{ v.title | escape }}</h3><p>{{ v.description | escape }}</p><a class="btn" href="{{ v.url }}">{% if v.youtube and v.youtube != "" %}Watch now{% else %}Coming soon{% endif %}</a></div></div>
+<div class="feature"><a class="pic{% if v.youtube and v.youtube != '' %} play{% endif %}" href="{{ v.url }}" aria-label="{{ v.title | escape }}">{% include picture.html item=v %}</a><div><h3>{{ v.title | escape }}</h3><p>{{ v.description | escape }}</p><a class="btn" href="{{ v.url }}">{% if v.youtube and v.youtube != "" %}Watch now{% else %}See what’s coming{% endif %}</a></div></div>
 {% if vids.size > 1 %}<div class="cards">{% for x in vids offset: 1 limit: 3 %}{% include card.html item=x kind="video" n=forloop.index %}{% endfor %}</div>{% endif %}
 </div></section>{% endif %}
 
@@ -36,12 +36,12 @@ title: Move better. Perform better. Stay healthy longer.
 
 {% assign books = site.books | sort: "order" %}{% if books.size > 0 %}
 <section class="pale" id="books"><div class="wrap sec"><div class="top"><h2>Books</h2><p>Exercise science you can pick up, for kids and grown-ups.</p></div>
-{% for b in books %}<div class="book"><div class="sky cover"><img src="{{ b.image }}" alt="Cover of {{ b.title | escape }}" loading="lazy"></div><div class="txt"><h3>{{ b.title | escape }}</h3><p>{{ b.description | escape }}</p>{% if b.buy_link and b.buy_link != "" %}<a class="btn" href="{{ b.buy_link | escape }}">Buy the book{% if b.price and b.price != "" %}, {{ b.price | escape }}{% endif %}</a>{% else %}<p><b>Coming soon.</b></p><a class="btn" href="mailto:{{ s.email }}?subject={{ b.title | url_encode | replace: '+', '%20' }}">Email me when it’s out</a>{% endif %}</div></div>{% endfor %}
+{% for b in books %}<div class="book"><div class="sky cover"><img src="{{ b.image }}" alt="Cover of {{ b.title | escape }}" loading="lazy"></div><div class="txt"><h3>{{ b.title | escape }}</h3><p>{{ b.description | escape }}</p>{% include points.html list=b.details %}{% include price.html item=b %}{% if b.buy_link and b.buy_link != "" %}<a class="btn" href="{{ b.buy_link | escape }}">Buy the book<span class="sr">: {{ b.title | escape }}</span></a><p class="small">Sold through our online store. <a href="/terms.html#refunds">30-day refunds</a></p>{% else %}<p><b>Coming soon.</b></p><a class="btn" href="mailto:{{ s.email }}?subject={{ b.title | url_encode | replace: '+', '%20' }}">Email me when it’s out</a>{% endif %}</div></div>{% endfor %}
 </div></section>{% endif %}
 
 {% assign stories = site.stories | where: "permission", true %}{% if stories.size > 0 %}
 <section id="stories"><div class="wrap sec"><h2>From clients</h2><div class="stories">{% for x in stories %}<figure><blockquote>{{ x.quote | escape }}</blockquote><figcaption><b>{{ x.name | escape }}</b>{% if x.about and x.about != "" %}, {{ x.about | escape }}{% endif %}</figcaption></figure>{% endfor %}</div></div></section>{% endif %}
 
-<section class="green" id="about"><div class="wrap sec split"><div><h2>{{ s.about_title | escape }}</h2></div><div class="about"><p>{{ s.about_text | escape }}</p><p><a href="/research.html">Research Hub</a> has plain-English study briefs. <a href="/beatscript.html">BeatScript</a> turns that research into sessions set to a beat.</p></div></div></section>
+<section class="green" id="about"><div class="wrap sec split"><div><h2>{{ s.about_title | escape }}</h2></div><div class="about"><p>{{ s.about_text | escape }}</p><p><a href="/research.html">Research Hub</a> has plain-English study briefs. <a href="/beatscript.html">BeatScript</a>, coming in 2027, will turn that research into sessions set to a beat.</p></div></div></section>
 <span id="contact"></span>
 {% include end.html %}
