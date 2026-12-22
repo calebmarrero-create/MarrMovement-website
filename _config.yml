@@ -1,0 +1,26 @@
+title: MARR Movement
+tagline: Movement, music and research
+description: Movement, music and research from Boston, for clinics, athletes and families. Plain-language research, books and tools.
+url: https://marrmovement.com
+baseurl: ""
+author: Caleb Marr
+timezone: America/New_York
+lang: en
+# Show a post as soon as it's saved, even if its date is "tomorrow" in another time zone.
+future: true
+permalink: /blog/:title/
+markdown: kramdown
+collections:
+  videos:   { output: true, permalink: /videos/:name/ }
+  episodes: { output: true, permalink: /podcast/:name/ }
+  books:    { output: false }
+  briefs:   { output: false }
+  services: { output: false }
+  stories:  { output: false }
+defaults:
+  - { scope: { path: "" }, values: { image: /assets/share.jpg } }
+  - { scope: { path: "", type: posts }, values: { layout: post, image: "" } }
+  - { scope: { path: "", type: videos }, values: { layout: video, image: "" } }
+  - { scope: { path: "", type: episodes }, values: { layout: episode, image: "" } }
+plugins: [jekyll-feed, jekyll-sitemap, jekyll-seo-tag, jekyll-redirect-from]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, preview]

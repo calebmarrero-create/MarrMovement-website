@@ -1,0 +1,19 @@
+---
+layout: default
+title: The Carryover Blog
+redirect_from: [/blog.html]
+description: Research on the brain, the body and recovery, checked against the evidence.
+---
+<header class="wrap pagehead"><h1>The Carryover Blog</h1><p class="lead">In rehab, carryover is a gain that lasts after the session ends. This blog asks the same of research on the brain, the body and recovery: does it hold up outside the lab?</p></header>
+{% assign topics = site.posts | map: "topic" | compact | uniq | sort %}
+<section class="wrap sec first">
+{% if topics.size > 1 %}<div class="chips" role="group" aria-label="Filter posts by topic"><button type="button" aria-pressed="true" data-f="">All</button>{% for t in topics %}{% if t != "" %}<button type="button" aria-pressed="false" data-f="{{ t | escape }}">{{ t | escape }}</button>{% endif %}{% endfor %}</div>{% endif %}
+<div class="cards" data-filter>{% for x in site.posts %}{% include card.html item=x kind="post" n=forloop.index0 %}{% endfor %}</div>
+{% include signup.html id="blog" %}
+{% if site.posts.size == 0 %}<p class="lead">The first post is on its way.</p>{% endif %}
+</section>
+<section class="green"><div class="wrap sec"><div class="top"><h2>How a claim gets tested</h2><p>The research posts put a claim through the same five questions, then give a verdict.</p></div>
+<div class="split"><ol class="method"><li><b>Was there a fair comparison?</b> Without one, you can’t tell the treatment from everything else that happened.</li><li><b>Was it big enough, and did it measure something people care about?</b> Eleven people can start a question. They can’t settle it.</li><li><b>What else could explain the result?</b> Practice, attention and who signed up can all look like a treatment effect.</li><li><b>Has anyone repeated it, and did they agree?</b> One encouraging study may not be the typical one.</li><li><b>Who paid for it, and who gains?</b> That includes this blog’s own interests.</li></ol>
+<dl class="scale"><dt>Holds up</dt><dd>Good studies agree, and the result matters outside the lab.</dd><dt>Promising</dt><dd>The evidence leans one way, but it’s thin or short-term.</dd><dt>Unsettled</dt><dd>Studies conflict, or the key test hasn’t been done.</dd><dt>Doesn’t hold up</dt><dd>Fair tests looked for the effect and didn’t find it.</dd></dl></div>
+<p>Training posts show an evidence grade instead: Strong, Promising or Early, the same as the <a href="/research.html">Research Hub</a>.</p></div></section>
+{% include end.html %}

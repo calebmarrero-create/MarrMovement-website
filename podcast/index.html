@@ -1,0 +1,10 @@
+---
+layout: default
+title: Carryover, the podcast
+description: One research claim at a time. What the study did, what it found and what lasts.
+---
+<header class="wrap pagehead"><h1>Carryover</h1><p class="lead">A research podcast by Caleb Marr. One claim about the brain, the body or recovery at a time: what the study did, what it found and what lasts.</p>
+{% assign s = site.data.site %}<div class="btns">{% if s.spotify and s.spotify != "" %}<a class="btn" href="{{ s.spotify }}">Follow on Spotify</a>{% endif %}{% if s.apple_podcasts and s.apple_podcasts != "" %}<a class="btn green" href="{{ s.apple_podcasts }}">Follow on Apple Podcasts</a>{% endif %}</div></header>
+{% assign eps = site.episodes | sort: "date" | reverse %}
+<section class="wrap sec first">{% if eps.size > 0 %}<div class="cards">{% for x in eps %}{% include card.html item=x kind="episode" n=forloop.index0 %}{% endfor %}</div>{% else %}<div class="soon"><img src="/assets/art/sky-4.svg" alt=""><p><b>The first episode is in the works.</b> Until it’s out, start with <a href="/blog/">the blog</a>.</p></div>{% endif %}{% include signup.html id="pod" %}</section>
+{% include end.html %}

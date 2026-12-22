@@ -1,0 +1,2 @@
+{%- assign others = include.list | where_exp: "x", "x.url != page.url" -%}
+{% if others.size > 0 %}<section class="wrap sec"><h2>{{ include.title }}</h2><div class="cards">{% for x in others limit: 3 %}{% include card.html item=x kind=include.kind n=forloop.index0 %}{% endfor %}</div></section>{% endif %}

@@ -1,0 +1,6 @@
+- { name: Start here, href: /#start }
+- { name: Blog, href: /blog/, match: /blog/ }
+- { name: Videos, href: /videos/, match: /videos/ }
+- { name: Podcast, href: /podcast/, match: /podcast/ }
+- { name: Research, href: /research.html, match: /research }
+- { name: About, href: /#about }

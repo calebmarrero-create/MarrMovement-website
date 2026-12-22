@@ -1,0 +1,7 @@
+{%- assign it = include.item -%}
+<article class="card" data-topic="{{ it.topic | escape }}"><a href="{{ it.url }}">
+<span class="pic{% if include.kind == 'video' and it.youtube and it.youtube != '' %} play{% endif %}">{% include picture.html item=it n=include.n %}</span>
+<h3>{{ it.title | escape }}</h3>
+{% assign d = it.description | default: it.excerpt | strip_html | strip %}{% if d != "" %}<p>{{ d | truncatewords: 24 }}</p>{% endif %}
+<p class="meta">{% if include.kind == 'post' %}{{ it.date | date: "%B %-d, %Y" }}{% if it.evidence and it.evidence != "" %} · Evidence: {{ it.evidence }}{% endif %}{% if it.verdict and it.verdict != "" %} · Verdict: {{ it.verdict }}{% endif %}{% elsif include.kind == 'video' %}{% if it.youtube and it.youtube != "" %}{{ it.length | default: "Watch" }}{% else %}Coming soon{% endif %}{% else %}{% if it.number %}Episode {{ it.number }} · {% endif %}{{ it.date | date: "%B %-d, %Y" }}{% endif %}</p>
+</a></article>

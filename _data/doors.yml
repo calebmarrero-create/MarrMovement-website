@@ -1,0 +1,15 @@
+- title: Clinics
+  image: /assets/art/sky-4.svg
+  text: See your numbers on one page. Pick up to five things your clinic already tracks, such as no-shows or new evaluations, and get a scorecard you can act on.
+  button: Ask about a scorecard
+  link: email
+- title: Athletes
+  image: /assets/art/sky-2.svg
+  text: Free, plain-English research for HYROX, CrossFit, running and the gym, with one thing to try this week.
+  button: Read the research
+  link: /research.html
+- title: Families
+  image: /assets/uploads/marr-squad-episode-1.jpg
+  text: The MARR Squad is a superhero coloring book that shows kids 5 to 8 how their bodies move.
+  button: Meet the squad
+  link: "#books"

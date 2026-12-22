@@ -1,0 +1,9 @@
+---
+layout: default
+title: Videos
+description: Follow-along sessions, plain-language science and a workout show for kids.
+---
+<header class="wrap pagehead"><h1>Videos</h1><p class="lead">{{ page.description }}</p></header>
+{% assign vids = site.videos | sort: "date" | reverse %}
+<section class="wrap sec first">{% if vids.size > 0 %}<div class="cards">{% for x in vids %}{% include card.html item=x kind="video" n=forloop.index0 %}{% endfor %}</div>{% else %}<p class="lead">The first videos are on their way.</p>{% endif %}</section>
+{% include end.html %}
