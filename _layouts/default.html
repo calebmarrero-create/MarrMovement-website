@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+{% assign s = site.data.site %}
+<a class="skip" href="#main">Skip to content</a>
+{% if s.announcement.show and s.announcement.text != "" %}<p class="announce"{% if s.announcement.ends and s.announcement.ends != "" %} data-ends="{{ s.announcement.ends | date: '%Y-%m-%d' }}"{% endif %}>{{ s.announcement.text | escape }}{% if s.announcement.link_label and s.announcement.link_label != "" %} <a href="{% if s.announcement.link and s.announcement.link != "" %}{% assign c = s.announcement.link | slice: 0 %}{% if c == "#" %}/{% endif %}{{ s.announcement.link | escape }}{% else %}/#start{% endif %}">{{ s.announcement.link_label | escape }}</a>{% endif %} <button type="button" aria-label="Close this message">Close</button></p>{% endif %}
+<header class="site"><nav class="wrap" aria-label="Main">
+<a class="logo" href="/"><i aria-hidden="true"></i>MARR Movement</a>
+<div class="links">
+{% assign here = page.url %}{% for l in site.data.nav %}{% assign cur = false %}{% if l.match and here contains l.match %}{% assign cur = true %}{% endif %}<a href="{{ l.href }}"{% if cur %} aria-current="page"{% endif %}>{{ l.name }}</a>
+{% endfor %}</div></nav></header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="site"><div class="wrap">
+<div><a class="logo" href="/"><i aria-hidden="true"></i>MARR Movement</a><p>Boston, MA<br><a href="mailto:{{ s.email }}">{{ s.email }}</a></p></div>
+<div class="cols"><a href="/blog/">The Carryover Blog</a><a href="/podcast/">Podcast</a><a href="/videos/">Videos</a><a href="/research.html">Research Hub</a><a href="/beatscript.html">BeatScript</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a>
+{% if s.instagram and s.instagram != "" %}<a href="{{ s.instagram }}">Instagram</a>{% endif %}{% if s.youtube and s.youtube != "" %}<a href="{{ s.youtube }}">YouTube</a>{% endif %}</div>
+<p class="legal">General fitness education, not medical advice. Caleb Marr is a physical therapy student, not a licensed physical therapist, and MARR Movement doesn’t provide physical therapy. © {{ site.time | date: "%Y" }} MARR Movement LLC</p>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

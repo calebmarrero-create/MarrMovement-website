@@ -1,0 +1,1 @@
+{%- assign s = site.data.site -%}{%- if s.booking_link and s.booking_link != "" -%}{{ s.booking_link | escape }}{%- else -%}mailto:{{ s.email }}?subject={{ include.subject | default: "MARR Movement" | url_encode | replace: "+", "%20" }}{%- endif -%}

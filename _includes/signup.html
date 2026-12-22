@@ -1,0 +1,2 @@
+{%- assign s = site.data.site -%}
+<form class="signup" action="{{ s.signup_action | escape }}" method="post" data-mail="Email updates"><label for="su-{{ include.id }}"><b>Get new posts by email</b></label><div><input id="su-{{ include.id }}" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><button class="btn" type="submit">Sign up</button></div><small>Unsubscribe any time. <a href="/privacy.html">Privacy</a></small><p class="done" role="status"></p></form>

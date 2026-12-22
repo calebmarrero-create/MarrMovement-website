@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article>
+<header class="wrap posthead"><div><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
+<p class="meta">By {{ page.author | default: site.author }}, physical therapy student at Boston University · {{ page.date | date: "%B %-d, %Y" }} · {{ content | strip_html | number_of_words | divided_by: 220 | plus: 1 }} min read{% if page.evidence and page.evidence != "" %} · Evidence: <b>{{ page.evidence }}</b>{% endif %}</p></div>
+<span class="pic">{% include picture.html item=page %}</span></header>
+<div class="wrap prose">
+{% include notes.html part="top" %}
+{% if page.youtube and page.youtube != "" %}{% include player.html url=page.youtube title=page.title %}{% endif %}
+{{ content }}
+{% include notes.html part="end" %}
+{% include signup.html id="post" %}
+</div></article>
+{% include more.html list=site.posts title="Keep reading" kind="post" %}
+{% include end.html %}

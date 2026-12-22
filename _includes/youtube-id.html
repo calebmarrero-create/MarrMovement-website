@@ -1,0 +1,8 @@
+{%- assign u = include.url | default: "" | strip -%}
+{%- if u contains "v=" -%}{%- assign id = u | split: "v=" | last -%}
+{%- elsif u contains "youtu.be/" -%}{%- assign id = u | split: "youtu.be/" | last -%}
+{%- elsif u contains "/shorts/" -%}{%- assign id = u | split: "/shorts/" | last -%}
+{%- elsif u contains "/embed/" -%}{%- assign id = u | split: "/embed/" | last -%}
+{%- elsif u contains "/live/" -%}{%- assign id = u | split: "/live/" | last -%}
+{%- else -%}{%- assign id = "" -%}{%- endif -%}
+{{- id | split: "&" | first | split: "?" | first | split: "/" | first | escape -}}

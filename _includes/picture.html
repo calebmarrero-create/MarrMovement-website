@@ -1,0 +1,6 @@
+{%- comment -%} The picture for any item: its own image, else its YouTube thumbnail, else one of the four sunset drawings. {%- endcomment -%}
+{%- assign yt = "" -%}{%- if include.item.youtube and include.item.youtube != "" -%}{%- capture yt -%}{% include youtube-id.html url=include.item.youtube %}{%- endcapture -%}{%- endif -%}
+{%- if include.item.image and include.item.image != "" and include.item.image != "/assets/share.jpg" -%}<img src="{{ include.item.image }}" alt="" loading="lazy">
+{%- elsif yt != "" -%}<img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="" loading="lazy">
+{%- else -%}{%- assign n = include.item.title | size | modulo: 4 | plus: 1 -%}{%- if include.n -%}{%- assign n = include.n | modulo: 4 | plus: 1 -%}{%- endif -%}<img src="/assets/art/sky-{{ n }}.svg" alt="" loading="lazy">
+{%- endif -%}

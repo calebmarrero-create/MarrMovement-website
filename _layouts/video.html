@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article><header class="wrap posthead solo"><h1>{{ page.title | escape }}</h1>{% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}</header>
+<div class="wrap prose wide">
+{% if page.youtube and page.youtube != "" %}{% include player.html url=page.youtube title=page.title %}{% else %}<div class="soon">{% include picture.html item=page %}<p><b>Coming soon.</b> Email <a href="mailto:{{ site.data.site.email }}?subject=New%20videos">{{ site.data.site.email }}</a> to hear when it’s out.</p></div>{% endif %}
+{{ content }}
+{% include notes.html part="end" %}
+</div></article>
+{% assign vids = site.videos | sort: "date" | reverse %}{% include more.html list=vids title="More videos" kind="video" %}
+{% include end.html %}

@@ -1,0 +1,193 @@
+# The editing forms at app.pagescms.org. Changing this file changes the forms, not the site.
+media:
+  input: assets/uploads
+  output: /assets/uploads
+settings:
+  content:
+    merge: true
+components:
+  show: { type: boolean, label: Show on the site, default: true, description: "Turn off to keep it as a draft." }
+  youtube: { type: string, label: YouTube link, description: "Paste the link from YouTube's Share button. Shorts work too." }
+  references:
+    label: References
+    type: object
+    list: { collapsible: { collapsed: true, summary: "{index}. {text}" } }
+    fields:
+      - { name: text, label: "Authors, title, journal, year", type: text, required: true }
+      - { name: link, label: Link to the paper, type: string }
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    subfolders: false
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view: { fields: [title, date, published], primary: title, sort: [date, title], search: [title, description], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: published, component: show }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: One or two sentence summary, type: text, description: "Shown under the title, on cards and in Google." }
+      - name: topic
+        label: Topic
+        type: select
+        options: { values: [Music & rhythm, Exercise as medicine, Strength & engine, Brain & recovery, Mobility, Building a routine, Daily note] }
+      - { name: body, label: Post, type: rich-text }
+      - { name: image, label: "Picture (optional, a sunset drawing is used if empty)", type: image }
+      - { name: youtube, component: youtube }
+      - { name: short_version, label: "The short version (optional bullet points)", type: text, list: true }
+      - { name: try_this, label: "Try it this week (optional steps)", type: text, list: true }
+      - name: evidence
+        label: Evidence grade (optional)
+        type: select
+        options: { values: [Strong, Promising, Early] }
+      - { name: claim, label: "The claim you tested (optional)", type: text }
+      - name: verdict
+        label: Verdict on the claim (optional)
+        type: select
+        options: { values: [Holds up, Promising, Unsettled, "Doesn’t hold up"] }
+      - { name: references, component: references }
+  - name: videos
+    label: Videos
+    type: collection
+    path: _videos
+    filename: "{primary}.md"
+    view: { fields: [title, date, published], primary: title, sort: [date, title], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: published, component: show }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: youtube, component: youtube, description: "Paste the link from YouTube. Leave empty to show “Coming soon”." }
+      - { name: description, label: One or two sentence summary, type: text }
+      - { name: length, label: "Length, such as 20 min", type: string }
+      - { name: image, label: "Picture (optional, YouTube's is used if empty)", type: image }
+      - { name: body, label: More about the video, type: rich-text }
+      - { name: references, component: references }
+  - name: episodes
+    label: Podcast episodes
+    type: collection
+    path: _episodes
+    filename: "{primary}.md"
+    view: { fields: [title, number, date, published], primary: title, sort: [date, number], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: published, component: show }
+      - { name: number, label: Episode number, type: number }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: description, label: One or two sentence summary, type: text }
+      - { name: spotify, label: Spotify link, type: string }
+      - { name: apple, label: Apple Podcasts link, type: string }
+      - { name: youtube, component: youtube }
+      - { name: audio, label: "Audio file link (from your podcast host)", type: string }
+      - { name: image, label: Picture (optional), type: image }
+      - { name: body, label: Show notes, type: rich-text }
+      - { name: references, component: references }
+  - name: briefs
+    label: Research briefs
+    type: collection
+    path: _briefs
+    filename: "{primary}.md"
+    view: { fields: [title, topic, evidence, published], primary: title, sort: [date, title], search: [title, citation], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: The question, type: string, required: true }
+      - { name: published, component: show }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: topic, label: Topic, type: select, required: true, options: { values: [Music & rhythm, Engine, Strength, Fuel & recovery, Exercise as medicine, Mobility] } }
+      - { name: evidence, label: Evidence grade, type: select, required: true, options: { values: [Strong, Promising, Early] } }
+      - { name: did, label: What they did, type: text, required: true }
+      - { name: found, label: What they found, type: text, required: true }
+      - { name: try_this, label: Try it this week, type: text, required: true }
+      - { name: citation, label: "Authors, title, journal, year", type: text, required: true }
+      - { name: link, label: Link to the paper, type: string }
+  - name: business
+    label: Clients and products
+    type: group
+    items:
+      - name: services
+        label: Services
+        type: collection
+        path: _services
+        filename: "{primary}.md"
+        view: { fields: [title, price, published], primary: title }
+        fields:
+          - { name: title, label: Service, type: string, required: true }
+          - { name: published, component: show }
+          - { name: description, label: What the client gets, type: text, required: true }
+          - { name: order, label: "Position (1 is first)", type: number, default: 5 }
+          - { name: price, label: "Regular price, such as $75 (optional)", type: string }
+          - { name: sale_price, label: "Launch or sale price (optional)", type: string }
+          - { name: sale_ends, label: Last day of that price, type: date, default: "", description: "The regular price comes back by itself the day after." }
+      - name: stories
+        label: Client stories
+        type: collection
+        path: _stories
+        filename: "{primary}.md"
+        view: { fields: [name, permission], primary: name }
+        fields:
+          - { name: name, label: "Name as they want it shown", type: string, required: true }
+          - { name: about, label: "Who they are, such as clinic owner", type: string }
+          - { name: quote, label: Their exact words, type: text, required: true }
+          - { name: permission, label: They gave written permission, type: boolean, default: false, description: "The story stays hidden until this is on. Leave out health details." }
+      - name: books
+        label: Books
+        type: collection
+        path: _books
+        filename: "{primary}.md"
+        view: { fields: [title, price, published], primary: title }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: published, component: show }
+          - { name: description, label: What it is, type: text, required: true }
+          - { name: image, label: Cover, type: image, required: true }
+          - { name: buy_link, label: Store link, type: string, description: "Leave empty to show “Coming soon”." }
+          - { name: price, label: Price, type: string }
+          - { name: order, label: "Position (1 is first)", type: number, default: 5 }
+  - name: site
+    label: Site settings
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: announcement
+        label: Announcement bar
+        type: object
+        fields:
+          - { name: show, label: Show the bar, type: boolean }
+          - { name: text, label: Message, type: string }
+          - { name: link_label, label: Link words, type: string }
+          - { name: link, label: Link, type: string }
+          - { name: ends, label: Last day to show it, type: date, default: "" }
+      - { name: hero_text, label: Line under the big headline, type: text }
+      - { name: main_button, label: Words on the contact button, type: string }
+      - { name: booking_link, label: "Booking page link (empty means it opens an email)", type: string }
+      - { name: email, label: Contact email, type: string, required: true }
+      - { name: about_title, label: About heading, type: string }
+      - { name: about_text, label: About text, type: text }
+      - { name: signup_action, label: Email signup form address, type: string, description: "From your email service. Empty means it opens an email instead." }
+      - { name: waitlist_action, label: BeatScript waitlist form address, type: string }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: youtube, label: YouTube channel link, type: string }
+      - { name: spotify, label: Spotify show link, type: string }
+      - { name: apple_podcasts, label: Apple Podcasts show link, type: string }
+  - name: doors
+    label: "Home page: three doors"
+    type: file
+    path: _data/doors.yml
+    list: true
+    fields:
+      - { name: title, label: Who it's for, type: string, required: true }
+      - { name: image, label: Picture, type: image }
+      - { name: text, label: Text, type: text }
+      - { name: button, label: Button words, type: string }
+      - { name: link, label: "Button link (type email to open an email)", type: string }
+  - name: longform
+    label: "Original long posts (HTML)"
+    type: collection
+    path: _posts/originals
+    filename: "{year}-{month}-{day}-{primary}.html"
+    view: { fields: [title, published], primary: title }
+    operations: { create: false }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: published, component: show }
+      - { name: description, label: Summary, type: text }
+      - { name: body, label: Post (HTML), type: code, options: { language: html } }

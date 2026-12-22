@@ -1,0 +1,8 @@
+{%- comment -%} The optional boxes a post or episode can have. Each appears only if it's filled in. {%- endcomment -%}
+{% if include.part == "top" %}
+{% if page.claim and page.claim != "" %}<div class="verdict"><p>The claim: {{ page.claim | escape }}</p>{% if page.verdict and page.verdict != "" %}<p><b>Verdict: {{ page.verdict }}</b></p>{% endif %}</div>{% endif %}
+{% if page.short_version and page.short_version.size > 0 %}<div class="tldr"><h2>The short version</h2><ul>{% for x in page.short_version %}<li>{{ x | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}</ul></div>{% endif %}
+{% else %}
+{% if page.try_this and page.try_this.size > 0 %}<div class="try-box"><h2>Try it this week</h2><ol>{% for x in page.try_this %}<li>{{ x | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}</ol></div>{% endif %}
+{% if page.references and page.references.size > 0 %}<section class="refs"><h2>References</h2><ol>{% for r in page.references %}<li>{{ r.text | escape }}{% if r.link and r.link != "" %} <a href="{{ r.link | escape }}" rel="noopener">Read the paper</a>{% endif %}</li>{% endfor %}</ol><p>Spotted a mistake? See <a href="/corrections.html">corrections</a>.</p></section>{% endif %}
+{% endif %}
