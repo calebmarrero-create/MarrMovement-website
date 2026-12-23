@@ -5,6 +5,7 @@ youtube: ""
 length: "20 min"
 date: "2026-12-22"
 topic: "Kids"
+kids: true
 image: "/assets/uploads/marr-squad-episode-1.jpg"
 published: true
 ---

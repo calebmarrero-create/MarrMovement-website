@@ -6,15 +6,14 @@
 {% seo %}
 {% feed_meta %}
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Yellowtail&display=swap">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 {% assign s = site.data.site %}
 <a class="skip" href="#main">Skip to content</a>
-{% if s.announcement.show and s.announcement.text != "" %}<p class="announce"{% if s.announcement.ends and s.announcement.ends != "" %} data-ends="{{ s.announcement.ends | date: '%Y-%m-%d' }}"{% endif %}>{{ s.announcement.text | escape }}{% if s.announcement.link_label and s.announcement.link_label != "" %} <a href="{% if s.announcement.link and s.announcement.link != "" %}{% assign c = s.announcement.link | slice: 0 %}{% if c == "#" %}/{% endif %}{{ s.announcement.link | escape }}{% else %}/#start{% endif %}">{{ s.announcement.link_label | escape }}</a>{% endif %} <button type="button" aria-label="Close this message">Close</button></p>{% endif %}
+{% if s.announcement.show and s.announcement.text != "" %}<div class="announce" role="region" aria-label="Announcement"{% if s.announcement.ends and s.announcement.ends != "" %} data-ends="{{ s.announcement.ends | date: '%Y-%m-%d' }}"{% endif %}>{{ s.announcement.text | escape }}{% if s.announcement.link_label and s.announcement.link_label != "" %} <a href="{% if s.announcement.link and s.announcement.link != "" %}{% assign c = s.announcement.link | slice: 0 %}{% if c == "#" %}/{% endif %}{{ s.announcement.link | escape }}{% else %}/#start{% endif %}">{{ s.announcement.link_label | escape }}</a>{% endif %} <button type="button" aria-label="Close this message">Close</button></div>{% endif %}
 <header class="site"><nav class="wrap" aria-label="Main">
 <a class="logo" href="/"><i aria-hidden="true"></i>MARR Movement</a>
 <div class="links">
@@ -25,9 +24,9 @@
 </main>
 <footer class="site"><div class="wrap">
 <div><a class="logo" href="/"><i aria-hidden="true"></i>MARR Movement</a><p>Boston, MA<br><a href="mailto:{{ s.email }}">{{ s.email }}</a></p></div>
-<div class="cols"><a href="/blog/">The Carryover Blog</a><a href="/podcast/">Podcast</a><a href="/videos/">Videos</a><a href="/research.html">Research Hub</a><a href="/beatscript.html">BeatScript</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a>
+<div class="cols"><a href="/blog/">The Carryover Blog</a><a href="/podcast/">Podcast</a><a href="/videos/">Videos</a><a href="/research.html">Research Hub</a><a href="/beatscript.html">BeatScript</a><a href="/corrections.html">Corrections</a>
 {% if s.instagram and s.instagram != "" %}<a href="{{ s.instagram }}">Instagram</a>{% endif %}{% if s.youtube and s.youtube != "" %}<a href="{{ s.youtube }}">YouTube</a>{% endif %}</div>
-<p class="legal">General fitness education, not medical advice. Caleb Marr is a physical therapy student, not a licensed physical therapist, and MARR Movement doesn’t provide physical therapy. © {{ site.time | date: "%Y" }} MARR Movement LLC</p>
+<div class="legal"><p class="law"><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a><a href="/terms.html#refunds">Refunds</a><a href="/accessibility.html">Accessibility</a></p><p>General fitness education, not medical advice. Caleb Marr is a physical therapy student, not a licensed physical therapist, and MARR Movement doesn’t provide physical therapy. © {{ site.time | date: "%Y" }} MARR Movement LLC, Boston, Massachusetts</p></div>
 </div></footer>
 <script src="/assets/site.js"></script>
 </body>

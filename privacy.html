@@ -1,13 +1,31 @@
 ---
 layout: default
 permalink: /privacy.html
-title: Privacy
-description: What MARR Movement collects on this site and what it’s used for.
+title: Privacy and cookies
+description: What MARR Movement collects on this site, what it’s used for, and how to have it removed.
 ---
-<header class="wrap pagehead"><h1>Privacy</h1><p class="lead">The short version: you only share what you type or send, and it’s only used to write back to you.</p></header>
+{% assign s = site.data.site %}<header class="wrap pagehead"><h1>Privacy and cookies</h1><p class="lead">The short version: you only share what you type or send, it’s used to write back to you, and nobody tracks you here. Last updated December 22, 2026.</p></header>
 <section class="wrap prose">
-<h2>What’s collected</h2><p>If you sign up for updates or join the BeatScript waitlist, MARR Movement gets your email address and anything else you enter in the form. If you send an email, it gets that email. Please don’t send health or patient information.</p>
-<h2>What it’s used for</h2><p>To send the updates you asked for and to reply to you. Your details aren’t sold.</p>
-<h2>Other services</h2><p>This site is hosted on GitHub Pages and loads its fonts from Google and its videos from YouTube. Those companies receive standard technical details, such as your IP address, when a page loads. The site itself has no ads or visitor tracking.</p>
-<h2>Get your details removed</h2><p>Email <a href="mailto:{{ site.data.site.email }}?subject=Privacy">{{ site.data.site.email }}</a> and ask. Every update also tells you how to unsubscribe.</p>
+<h2>Who’s responsible</h2><p>MARR Movement LLC, Boston, Massachusetts. Email <a href="mailto:{{ s.email }}?subject=Privacy">{{ s.email }}</a>.</p>
+<h2>What we collect and why</h2>
+<ul>
+<li><b>Email updates:</b> your email address, to send the updates you asked for.</li>
+<li><b>BeatScript waitlist:</b> your email address, how you mainly train, and your first name if you give it, to plan the beta and invite you.</li>
+<li><b>Emails you send:</b> your address and message, to answer you.</li>
+</ul>
+<p>We use your details because you asked us to contact you. Please don’t send health details or patient information.</p>
+<h2>Cookies and tracking</h2>
+<p>This site sets no cookies and has no ads, analytics or visitor tracking, so there’s no cookie banner to click through. If you close the message bar at the top, your browser remembers that on your own device. Because there’s no tracking, the site works the same when your browser sends a Do Not Track or Global Privacy Control signal.</p>
+<h2 id="services">Other companies involved</h2>
+<ul>
+<li><b>GitHub</b> hosts the site and logs visitors’ IP addresses for security.</li>
+<li><b>YouTube</b> supplies preview pictures for some videos, so it sees your IP address on those pages. A video only loads when you press play, and then YouTube’s own cookies and privacy policy apply. Videos made for kids aren’t played on this site. They open on YouTube.</li>
+{% if s.form_service and s.form_service != "" %}<li><b>{{ s.form_service | escape }}</b> receives what you type in our forms and stores it for us.</li>{% else %}<li><b>Your own email app</b> sends our forms. Nothing is sent until you press send there.</li>{% endif %}
+<li><b>Stores and podcast apps</b> we link to have their own privacy policies. The store that sells our downloads gives us your order details, such as your name and email, so we can help with your purchase.</li>
+</ul>
+<p>We don’t sell your details or share them for advertising. We’d only hand them over otherwise if the law required it.</p>
+<h2>How long we keep it</h2><p>Your sign-up details stay until you unsubscribe or ask us to delete them. Other emails are kept as long as we need them to help you or for business and tax records.</p>
+<h2>Children</h2><p>We make some things for kids, but our forms and emails are for adults 18 and over. We don’t knowingly collect anything from children under 13. If your child has sent us their details, email us and we’ll delete them.</p>
+<h2>Your choices</h2><p>Every update tells you how to unsubscribe. Wherever you live, you can also ask to see, correct or delete what we hold about you. Email <a href="mailto:{{ s.email }}?subject=Privacy">{{ s.email }}</a> and we’ll reply within 30 days.</p>
+<h2>Changes</h2><p>If this page changes, the date at the top changes too. We’ll email people on our list before using their details in a new way.</p>
 </section>

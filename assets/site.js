@@ -11,6 +11,19 @@
     bar.querySelector('button').addEventListener('click', () => { bar.remove(); try { localStorage.setItem(key, 1); } catch {} });
   }
 
+  // Videos load from YouTube only after someone presses play.
+  document.querySelectorAll('a[data-yt]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const box = document.createElement('div'), f = document.createElement('iframe');
+    box.className = 'player';
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.dataset.yt)}?autoplay=1`;
+    f.title = a.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    box.append(f); a.replaceWith(box); f.focus();
+  }));
+
   document.querySelectorAll('.chips').forEach(box => {
     const items = box.parentElement.querySelectorAll('[data-filter] > *');
     box.addEventListener('click', e => {

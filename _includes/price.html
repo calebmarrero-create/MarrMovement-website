@@ -1,0 +1,5 @@
+{%- comment -%} Regular price, or a launch price that says when it ends. After that day only the regular price shows. {%- endcomment -%}
+{%- assign x = include.item -%}
+{%- if x.price and x.price != "" -%}<p class="price">
+{%- if x.sale_price and x.sale_price != "" -%}<span class="sale"{% if x.sale_ends and x.sale_ends != "" %} data-ends="{{ x.sale_ends | date: '%Y-%m-%d' }}"{% endif %}><b>{{ x.sale_price | escape }}</b> <span>launch price{% if x.sale_note and x.sale_note != "" %} {{ x.sale_note | escape }}{% endif %}{% if x.sale_ends and x.sale_ends != "" %}, through {{ x.sale_ends | date: "%B %-d, %Y" }}{% endif %}. Then {{ x.price | escape }}.</span></span><span class="full"><b>{{ x.price | escape }}</b></span>
+{%- else -%}<b>{{ x.price | escape }}</b>{%- endif -%}</p>{%- endif -%}

@@ -1,9 +1,9 @@
 announcement:
   show: false
-  text: ""
-  link_label: ""
-  link: "#start"
-  ends: ""
+  text: New Year launch prices through January 31. The MARR Squad printable book is $4.99, then $7.99 from February 1.
+  link_label: See the book
+  link: "#books"
+  ends: 2027-01-31
 hero_text: Movement, music and research from Boston. For clinics, athletes and families.
 main_button: Get in touch
 booking_link: ""
@@ -11,6 +11,7 @@ email: caleb@marrmovement.com
 instagram: ""
 youtube: ""
 signup_action: ""
+form_service: ""
 waitlist_action: ""
 spotify: ""
 apple_podcasts: ""

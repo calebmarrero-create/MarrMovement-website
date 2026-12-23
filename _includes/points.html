@@ -1,0 +1,1 @@
+{%- if include.list and include.list.size > 0 -%}<ul class="points">{% for t in include.list %}<li>{{ t | escape }}</li>{% endfor %}</ul>{%- endif -%}

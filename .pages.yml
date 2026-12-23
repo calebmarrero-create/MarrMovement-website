@@ -58,6 +58,7 @@ content:
       - { name: published, component: show }
       - { name: date, label: Date, type: date, required: true }
       - { name: youtube, component: youtube, description: "Paste the link from YouTube. Leave empty to show “Coming soon”." }
+      - { name: kids, label: Made for kids, type: boolean, default: false, description: "Turn on for MARR Squad videos. They open on YouTube instead of playing here, to protect children's privacy." }
       - { name: description, label: One or two sentence summary, type: text }
       - { name: length, label: "Length, such as 20 min", type: string }
       - { name: image, label: "Picture (optional, YouTube's is used if empty)", type: image }
@@ -113,10 +114,12 @@ content:
           - { name: title, label: Service, type: string, required: true }
           - { name: published, component: show }
           - { name: description, label: What the client gets, type: text, required: true }
+          - { name: details, label: "What they get (optional bullet points)", type: string, list: true }
           - { name: order, label: "Position (1 is first)", type: number, default: 5 }
           - { name: price, label: "Regular price, such as $75 (optional)", type: string }
-          - { name: sale_price, label: "Launch or sale price (optional)", type: string }
-          - { name: sale_ends, label: Last day of that price, type: date, default: "", description: "The regular price comes back by itself the day after." }
+          - { name: sale_price, label: "Launch price (optional)", type: string }
+          - { name: sale_note, label: "Who gets it (optional)", type: string, description: "Such as: for the first 3 clinics that sign up. Once those are gone, clear the launch price." }
+          - { name: sale_ends, label: Last day of the launch price, type: date, default: "", description: "The regular price takes over by itself the day after." }
       - name: stories
         label: Client stories
         type: collection
@@ -138,9 +141,13 @@ content:
           - { name: title, label: Title, type: string, required: true }
           - { name: published, component: show }
           - { name: description, label: What it is, type: text, required: true }
+          - { name: details, label: "What they get (optional bullet points)", type: string, list: true }
           - { name: image, label: Cover, type: image, required: true }
           - { name: buy_link, label: Store link, type: string, description: "Leave empty to show “Coming soon”." }
-          - { name: price, label: Price, type: string }
+          - { name: price, label: Regular price, type: string }
+          - { name: sale_price, label: "Launch price (optional)", type: string }
+          - { name: sale_note, label: "Who gets it (optional)", type: string, description: "Such as: for the first 3 clinics that sign up. Once those are gone, clear the launch price." }
+          - { name: sale_ends, label: Last day of the launch price, type: date, default: "", description: "The regular price takes over by itself the day after." }
           - { name: order, label: "Position (1 is first)", type: number, default: 5 }
   - name: site
     label: Site settings
@@ -163,6 +170,7 @@ content:
       - { name: about_title, label: About heading, type: string }
       - { name: about_text, label: About text, type: text }
       - { name: signup_action, label: Email signup form address, type: string, description: "From your email service. Empty means it opens an email instead." }
+      - { name: form_service, label: "Name of that email service", type: string, description: "Shown on the privacy page. Fill this in when you add the form address." }
       - { name: waitlist_action, label: BeatScript waitlist form address, type: string }
       - { name: instagram, label: Instagram link, type: string }
       - { name: youtube, label: YouTube channel link, type: string }

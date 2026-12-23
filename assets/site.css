@@ -1,5 +1,8 @@
 /* MARR Movement. Sand, Celtic green and Caleb's sunsets.
    Change a colour here and it changes everywhere. */
+@font-face{font-family:Anton;src:url(/assets/fonts/anton.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(/assets/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Yellowtail;src:url(/assets/fonts/yellowtail.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{
   --sand:#F0E5DB; --pale:#F8F1EA; --tan:#DCCBBB;
   --green:#00693A; --deep:#0F2E1C; --orange:#ED702D; --gold:#F4BC42;
@@ -13,7 +16,7 @@ html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:var(--sand);color:var(--deep);font:17px/1.6 Archivo,Helvetica,sans-serif;overflow-x:clip}
 img,svg{display:block;max-width:100%}
 a{color:var(--green);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px;box-shadow:0 0 0 8px var(--sand)}
 h1,h2,h3{margin:0;color:var(--green);font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(42px,7vw,88px)} h2{font-size:clamp(36px,5.4vw,68px)} h3{font-size:24px}
 p{margin:0}
@@ -52,8 +55,9 @@ header.site nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:s
 .doors article{display:flex;flex-direction:column;align-items:flex-start;gap:14px} .doors .pic{width:100%} .doors h3{font-size:36px} .doors .btn{margin-top:auto}
 .card a{display:flex;flex-direction:column;gap:10px;color:var(--deep);text-decoration:none} .card a:hover h3{text-decoration:underline;text-decoration-color:var(--orange)} .card p{font-size:16px;line-height:1.5} .card .meta{font-weight:600;font-size:15px} .card[hidden]{display:none}
 .feature+.cards{margin-top:clamp(30px,4vw,48px)}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 28px} .services article{border-top:4px solid var(--green);padding-top:18px;display:flex;flex-direction:column;gap:10px} .services a{margin-top:auto;padding-block:10px;font-weight:600}
-.price b{font-size:24px} .price .sale~.full{display:none}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 28px} .services article{border-top:4px solid var(--green);padding-top:18px;display:flex;flex-direction:column;gap:10px} .services .ask{margin-top:auto;padding-block:10px;font-weight:600} .services article:only-child{grid-column:1/-1;max-width:760px} .services article:only-child h3{font-size:clamp(30px,3.6vw,44px)}
+.points{margin:0;padding-left:20px} .points li{margin-bottom:6px} .small{font-size:15px}
+.price b{font-size:26px} .price .sale~.full{display:none}
 .lead-post{display:flex;flex-direction:column;gap:16px;text-decoration:none} .lead-post h3{font-size:clamp(28px,3vw,38px)}
 .list>a{display:block;padding:18px 0;border-top:1px solid rgba(240,229,219,.4);text-decoration:none} .list p{margin:6px 0;font-size:16px;line-height:1.5} .list small{font-size:14px} .list .all{font-weight:600;text-decoration:underline}
 .feature{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 44px;align-items:center} .feature>div{display:flex;flex-direction:column;align-items:flex-start;gap:16px} .feature h3{font-size:clamp(28px,3vw,38px)}
@@ -62,7 +66,7 @@ header.site nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:s
 .about{display:grid;gap:16px;font-size:18px}
 .sky{background:var(--dusk)}
 .closing{color:#fff} .closing .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 40px;align-items:end;padding-top:clamp(44px,6vw,76px)} .closing .wrap>div{padding-bottom:clamp(20px,6vw,76px)} .closing h2{color:#fff} .closing p{margin:16px 0 24px;font-size:18px;max-width:40ch} .closing img{width:100%;height:auto}
-footer.site{background:var(--deep);color:var(--sand);font-size:16px} footer.site a{color:var(--sand)} footer.site .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;padding-block:36px} footer .cols{columns:2} footer .cols a{display:block;padding:7px 0} footer .legal{font-size:14px;line-height:1.55}
+footer.site{background:var(--deep);color:var(--sand);font-size:16px} footer.site a{color:var(--sand)} footer.site .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;padding-block:36px} footer .cols{columns:2} footer .cols a{display:block;padding:7px 0} footer .legal{font-size:14px;line-height:1.55} footer .law{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:8px} footer .law a{padding:7px 0}
 
 .pagehead{padding-block:clamp(32px,5vw,64px) clamp(28px,4vw,48px)} .pagehead .lead{margin-top:18px} .pagehead .btns:not(:empty){margin-top:20px}
 .posthead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;align-items:center;padding-block:clamp(28px,4vw,56px)} .posthead.solo{grid-template-columns:minmax(0,1fr)} .posthead h1{font-size:clamp(38px,5vw,64px)} .posthead .lead{margin-top:18px} .posthead .meta{margin-top:18px}
@@ -80,12 +84,13 @@ footer.site{background:var(--deep);color:var(--sand);font-size:16px} footer.site
 .verdict p{margin:0 0 8px} .verdict b{font:400 30px/1.2 Anton,sans-serif;text-transform:uppercase;color:var(--green)}
 .try-box{background:var(--green);color:var(--sand);padding:clamp(20px,3vw,30px);margin:32px 0} .try-box :is(h2,h3,a){color:var(--sand)}
 .unknown h3{margin-top:0} .unknown p{margin:0}
-.fig h4{margin:0;font-size:18px} .fig .sub,.fig .src,.cap{font-size:15px;margin:4px 0 16px} .fig .src,.cap{margin:14px 0 0}
+.fig h3{margin:0;font-size:18px} .fig .sub,.fig .src,.cap{font-size:15px;margin:4px 0 16px} .fig .src,.cap{margin:14px 0 0}
 .bar{display:grid;grid-template-columns:190px minmax(0,1fr) 60px;gap:12px;align-items:center;margin:10px 0;font-size:16px} .bar .track{height:24px;background:var(--sand)} .bar .fill{height:100%;background:var(--green)} .bar .hi{background:var(--orange)} .bar .v{font-weight:700;text-align:right}
 .strides p{display:flex;justify-content:space-between;margin:0 0 8px;font-size:16px} .strides svg{width:100%;height:auto;fill:var(--green)} .strides svg+p{margin-top:24px} .strides .gap{fill:var(--orange)}
 .rx{border:3px solid var(--green)} .rx .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line-strong);margin-bottom:14px;padding-bottom:10px} .rx .top b{font:400 30px Anton,sans-serif;color:var(--green)} .rx dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;margin:0} .rx dt{font-weight:700} .rx dd{margin:0}
 table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:16px;line-height:1.45} th,td{padding:12px 10px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .refs{font-size:15px} .refs :is(li,p){font-size:15px;line-height:1.5} .refs a{overflow-wrap:anywhere} .refs sup a{overflow-wrap:normal}
+a.player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;color:var(--sand);text-decoration:none} .kids{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .player{position:relative;aspect-ratio:16/9;margin-bottom:28px;background:var(--deep)} .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .listen{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px} .listen:not(:has(*)){display:none} .listen audio{width:100%}
 .signup{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);max-width:560px} .signup div{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 8px} .signup input{flex:1 1 220px} .signup small{font-size:14px} .done:empty{display:none}
